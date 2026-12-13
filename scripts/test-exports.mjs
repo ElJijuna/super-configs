@@ -533,15 +533,25 @@ assert(
   'super-configs/biome/react-native must include the base formatter settings',
 );
 
-for (const [rule, level] of [
-  ['noReactNativeDeepImports', 'error'],
-  ['noReactNativeLiteralColors', 'warn'],
-  ['noReactNativeRawText', 'error'],
-  ['useReactNativePlatformComponents', 'error'],
+for (const [name, config] of [
+  ['super-configs/biome', biomeConfig],
+  ['super-configs/biome/react-native', reactNativeBiomeConfig],
 ]) {
   assert(
-    reactNativeBiomeConfig.linter?.rules?.nursery?.[rule] === level,
-    `super-configs/biome/react-native must configure ${rule} as ${level}`,
+    config.markdown?.formatter?.enabled === false && config.yaml?.formatter?.enabled === false,
+    `${name} must keep Markdown and YAML formatting disabled`,
+  );
+}
+
+for (const [group, rule, level] of [
+  ['suspicious', 'noReactNativeDeepImports', 'error'],
+  ['style', 'noReactNativeLiteralColors', 'warn'],
+  ['correctness', 'noReactNativeRawText', 'error'],
+  ['correctness', 'useReactNativePlatformComponents', 'error'],
+]) {
+  assert(
+    reactNativeBiomeConfig.linter?.rules?.[group]?.[rule] === level,
+    `super-configs/biome/react-native must configure ${group}.${rule} as ${level}`,
   );
 }
 

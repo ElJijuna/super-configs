@@ -234,21 +234,21 @@ export default createEslintConfig({
 
   it('creates the base Biome template', () => {
     expect(JSON.parse(createBiomeConfig(defaultOptions))).toEqual({
-      $schema: 'https://biomejs.dev/schemas/2.5.3/schema.json',
+      $schema: 'https://biomejs.dev/schemas/2.6.11/schema.json',
       extends: ['super-configs/biome'],
     });
   });
 
   it('creates the React Native Biome template', () => {
     expect(JSON.parse(createBiomeConfig({ ...defaultOptions, reactNative: true }))).toEqual({
-      $schema: 'https://biomejs.dev/schemas/2.5.3/schema.json',
+      $schema: 'https://biomejs.dev/schemas/2.6.11/schema.json',
       extends: ['super-configs/biome/react-native'],
     });
   });
 
   it('uses the React Native Biome preset for Expo', () => {
     expect(JSON.parse(createBiomeConfig({ ...defaultOptions, expo: true }))).toEqual({
-      $schema: 'https://biomejs.dev/schemas/2.5.3/schema.json',
+      $schema: 'https://biomejs.dev/schemas/2.6.11/schema.json',
       extends: ['super-configs/biome/react-native'],
     });
   });

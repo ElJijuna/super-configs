@@ -313,7 +313,7 @@ export const createTsconfig = (options: InitOptions): string => {
 };
 
 export const createBiomeConfig = (options: Pick<InitOptions, 'expo' | 'reactNative'>): string => `{
-  "$schema": "https://biomejs.dev/schemas/2.5.3/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "extends": ["super-configs/biome${options.reactNative || options.expo ? '/react-native' : ''}"]
 }
 `;

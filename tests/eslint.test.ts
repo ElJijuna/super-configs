@@ -171,21 +171,21 @@ describe('public configuration exports', () => {
     );
   });
 
-  it.each([
-    'src/App.jsx',
-    'src/App.js',
-  ])('lints %s with the React JSX preset without extra file globs', async (filePath) => {
-    const eslint = new ESLint({
-      overrideConfigFile: true,
-      overrideConfig: [...eslintReactJsx, { settings: { react: { version: '19.0' } } }],
-    });
-    const [result] = await eslint.lintText(
-      'export const App = ({ count }) => (count == 1 ? <main /> : null);\n',
-      { filePath },
-    );
+  it.each(['src/App.jsx', 'src/App.js'])(
+    'lints %s with the React JSX preset without extra file globs',
+    async (filePath) => {
+      const eslint = new ESLint({
+        overrideConfigFile: true,
+        overrideConfig: [...eslintReactJsx, { settings: { react: { version: '19.0' } } }],
+      });
+      const [result] = await eslint.lintText(
+        'export const App = ({ count }) => (count == 1 ? <main /> : null);\n',
+        { filePath },
+      );
 
-    expect(result.messages).toEqual([expect.objectContaining({ ruleId: 'eqeqeq', severity: 2 })]);
-  });
+      expect(result.messages).toEqual([expect.objectContaining({ ruleId: 'eqeqeq', severity: 2 })]);
+    },
+  );
 
   it('configures Expo globals, rules, and Node.js Metro files', async () => {
     const eslint = new ESLint({
@@ -368,23 +368,29 @@ describe('createEslintConfig', () => {
     ['ts', false, 'super-configs/react-tsx'],
     ['ts', true, 'super-configs/react-tsx-type-checked'],
     ['js', false, 'super-configs/react-jsx'],
-  ] as const)('replaces the base preset with React for %s and typeChecked=%s', (language, typeChecked, expectedName) => {
-    const config = createEslintConfig({ language, react: true, typeChecked });
+  ] as const)(
+    'replaces the base preset with React for %s and typeChecked=%s',
+    (language, typeChecked, expectedName) => {
+      const config = createEslintConfig({ language, react: true, typeChecked });
 
-    expect(config.at(-1)?.name).toBe(expectedName);
-    expect(config.some((item) => item.name?.startsWith('super-configs/node-'))).toBe(false);
-  });
+      expect(config.at(-1)?.name).toBe(expectedName);
+      expect(config.some((item) => item.name?.startsWith('super-configs/node-'))).toBe(false);
+    },
+  );
 
   it.each([
     ['ts', false, 'super-configs/react-native-tsx'],
     ['ts', true, 'super-configs/react-native-tsx-type-checked'],
     ['js', false, 'super-configs/react-native-jsx'],
-  ] as const)('creates the React Native %s preset with typeChecked=%s', (language, typeChecked, expectedName) => {
-    const config = createEslintConfig({ language, reactNative: true, typeChecked });
+  ] as const)(
+    'creates the React Native %s preset with typeChecked=%s',
+    (language, typeChecked, expectedName) => {
+      const config = createEslintConfig({ language, reactNative: true, typeChecked });
 
-    expect(config.at(-1)?.name).toBe(expectedName);
-    expect(config.some((item) => item.name?.startsWith('super-configs/node-'))).toBe(false);
-  });
+      expect(config.at(-1)?.name).toBe(expectedName);
+      expect(config.some((item) => item.name?.startsWith('super-configs/node-'))).toBe(false);
+    },
+  );
 
   it.each([
     [false, 'super-configs/next-ts'],
